@@ -10,7 +10,8 @@ from config import CANDIDATE
 def build_email(lead: Mapping[str, Any]) -> tuple[str, str, str]:
     """Return (subject, plain_text_body, html_body)."""
     raw_name = (lead["name"] or "").strip()
-    greeting_name = raw_name.split()[0] if raw_name else "there"
+    is_team_name = any(w in raw_name.lower() for w in ("team", "office", "desk", "cell", "center", "centre", "group", "lab", "admin", "program", "coordinators", "staff", "secretariat", "helpdesk", "enquiries"))
+    greeting_name = raw_name if is_team_name else (raw_name.split()[0] if raw_name else "there")
     company = (lead["company"] or "").strip() or "your team"
     job_title = (lead["job_title"] or "").strip()
     role_title = (lead["role_title"] or "").lower()
@@ -22,21 +23,24 @@ def build_email(lead: Mapping[str, Any]) -> tuple[str, str, str]:
     is_incubator = category == "incubator" or any(k in role_title for k in ("incubator", "incubation", "venture", "accelerator", "fellowship"))
 
     if is_research:
+        prof_name = raw_name if raw_name and not is_team_name else "Professor"
+        salutation = f"Respected {prof_name},"
         role_desc = job_title or "Undergraduate Research Internship (AI / Security / Systems)"
         subject = f"Undergraduate Research Inquiry: {role_desc} — Kishan Nishad (YGPA 8.4, CS50x 100%)"
         intro = (
-            f"Respected {greeting_name if greeting_name != 'there' else 'Professor'},\n\n"
             f"I'm Kishan Nishad, a B.Tech CSE undergraduate at GL Bajaj Group of Institutions (2025–2029, YGPA: 8.4/10). "
             f"I'm writing to respectfully inquire about any undergraduate research internship, project assistantship, or summer fellowship "
             f"opportunities in your lab at {company} — focused on AI/ML, LLM Security, RAG, or Applied Systems."
         )
     elif is_incubator:
+        salutation = f"Hi {greeting_name},"
         subject = f"Research / Startup Engineering Intern & Builder — Kishan Nishad (WebHurry #38 PH, Devengers 8.1K Users)"
         intro = (
             f"I'm Kishan Nishad, a B.Tech CSE undergrad (YGPA 8.4/10) and solo builder behind WebHurry (#38 Product Hunt) and DEVENGERS (8.1K active users in 15 days). "
             f"I'd love to connect with {company} or any portfolio startups looking for a fast-shipping Full-Stack / AI engineering intern or technical contributor."
         )
     elif is_referral:
+        salutation = f"Hi {greeting_name},"
         role_desc = job_title or "Software Engineering / AI Internship"
         job_url = (lead["job_url"] or "").strip() if "job_url" in lead.keys() else ""
         job_ref = f" ({job_url})" if job_url else ""
@@ -47,6 +51,7 @@ def build_email(lead: Mapping[str, Any]) -> tuple[str, str, str]:
             f"and wanted to politely ask if you'd be open to referring me."
         )
     elif is_founder:
+        salutation = f"Hi {greeting_name},"
         subject = f"Remote Builder for {company} — WebHurry (#38 PH) & Prompt-Shield (96% F1)"
         intro = (
             f"I've been following {company} and love how your team ships. "
@@ -54,18 +59,21 @@ def build_email(lead: Mapping[str, Any]) -> tuple[str, str, str]:
             f"reaching out for a remote engineering internship or junior role."
         )
     elif job_title:
+        salutation = f"Hi {greeting_name},"
         subject = f"Application: {job_title} — Kishan Nishad (Prompt-Shield 96% F1 | Global #1 Code Vipassana)"
         intro = (
             f"I'm Kishan Nishad, a CS undergraduate (B.Tech CSE '29, YGPA 8.4/10) applying for the "
             f"{job_title} opportunity at {company}."
         )
     elif "intern" in category:
+        salutation = f"Hi {greeting_name},"
         subject = f"Remote SWE / AI Intern — Kishan Nishad | Built WebHurry (#38 PH) & Prompt-Shield (96% F1)"
         intro = (
             f"I'm Kishan Nishad, a CS undergraduate (B.Tech CSE '29, YGPA 8.4/10) reaching out regarding "
             f"remote Software Engineering / Full-Stack / AI internship opportunities at {company}."
         )
     else:
+        salutation = f"Hi {greeting_name},"
         subject = f"Remote SWE / Full-Stack / AI Engineer — Kishan Nishad (Harvard CS50x 100%, 12× Hackathon Winner)"
         intro = (
             f"I'm Kishan Nishad, a CS undergraduate (B.Tech CSE '29, YGPA 8.4/10) exploring "
@@ -89,7 +97,7 @@ def build_email(lead: Mapping[str, Any]) -> tuple[str, str, str]:
     )
     esc_closing_line = html.escape(closing_line)
 
-    plain_text = f"""Hi {greeting_name},
+    plain_text = f"""{salutation}
 
 {intro}
 
@@ -111,14 +119,14 @@ GitHub: {CANDIDATE['github']} | LinkedIn: {CANDIDATE['linkedin']}
 If this isn't relevant to you, simply reply "no thanks" and I won't follow up.
 """
 
-    esc_greeting = html.escape(greeting_name)
+    esc_salutation = html.escape(salutation)
     esc_intro = html.escape(intro)
     esc_company = html.escape(company)
 
     html_body = f"""<!DOCTYPE html>
 <html>
 <body style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.5; color: #1a1a1a;">
-  <p>Hi {esc_greeting},</p>
+  <p>{esc_salutation}</p>
   <p>{esc_intro}</p>
   <p>A quick snapshot of what I've shipped end-to-end (0&rarr;1):</p>
   <ul style="padding-left: 18px; margin-top: 6px; margin-bottom: 12px;">
