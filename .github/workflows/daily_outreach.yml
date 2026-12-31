@@ -1,0 +1,45 @@
+name: Daily Remote Recruiter Outreach
+
+on:
+  schedule:
+    # Runs every day at 04:00 UTC (09:30 AM IST)
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+    inputs:
+      live:
+        description: "Actually send emails via Brevo? (false = safe dry-run)"
+        required: false
+        default: "false"
+
+jobs:
+  outreach:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install optional Excel dependency
+        run: pip install -r requirements.txt
+
+      - name: Run daily outreach pipeline
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL || 'devkishannishad04@gmail.com' }}
+          REPLY_TO_EMAIL: "devkishannishad04@gmail.com"
+          DAILY_SEND_LIMIT: "25"
+        run: |
+          if [ "${{ github.event.inputs.live }}" = "true" ] && [ -n "$BREVO_API_KEY" ]; then
+            python3 main.py run-daily --live --limit 25
+          else
+            python3 main.py run-daily --dry-run --limit 25
+          fi
+
+      - name: Export CSV log
+        run: python3 main.py export data/outreach_export.csv

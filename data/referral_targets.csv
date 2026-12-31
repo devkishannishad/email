@@ -1,0 +1,6 @@
+email,name,company,role_title,job_title,job_url,category,notes
+REPLACE_WITH_EMPLOYEE_EMAIL@google.com,First Name,Google,Software Engineer (Referral),Software Engineering Intern,https://www.google.com/about/careers/applications/,referral,Find GL Bajaj / Code Vipassana / GDG alumni on LinkedIn
+REPLACE_WITH_EMPLOYEE_EMAIL@microsoft.com,First Name,Microsoft,Software Engineer (Referral),SWE Intern / AI Intern,https://careers.microsoft.com/,referral,Attach exact Job ID URL from Microsoft Careers
+REPLACE_WITH_EMPLOYEE_EMAIL@ibm.com,First Name,IBM,Software Engineer (Referral),AI / Software Developer Intern,https://www.ibm.com/careers,referral,Mention IBM SkillsBuild × AICTE internship completion
+REPLACE_WITH_EMPLOYEE_EMAIL@canva.com,First Name,Canva,Engineering / Talent (Referral),Frontend / Full-Stack Intern,https://www.canva.com/careers/,referral,Highlight WebHurry 53 in-browser tools (#38 PH)
+REPLACE_WITH_EMPLOYEE_EMAIL@adobe.com,First Name,Adobe,Software Engineer (Referral),Software Development Intern,https://careers.adobe.com/,referral,Highlight WebHurry PDF tools + Prompt-Shield AI firewall

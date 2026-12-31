@@ -1,3 +1,10 @@
+# Secrets & local runtime state (NEVER commit!)
+.env
+data/outreach.db
+data/outreach_export.csv
+__pycache__/
+*.py[cod]
+
 # Ignore temporary preview exports & Google Docs API scratch JSONs
 gdoc_*.pdf
 gdoc_*.png

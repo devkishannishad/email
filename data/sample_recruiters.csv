@@ -1,0 +1,4 @@
+email,name,company,role_title,job_title,job_url,category,notes
+careers@example.com,Talent Team,Example Corp,Technical Recruiter,Software Engineering Intern (Remote),https://example.com/jobs,internship,Sample row (auto-rejected by verifier because example.com is a blocked test domain)
+noreply@stripe.com,Automated,Stripe,System,SWE Intern,,internship,Sample row (auto-rejected by verifier because noreply@ is not a real HR contact)
+hr@postman.com,Hiring Team,Postman,HR Recruiter,Backend / AI Intern (Remote),https://www.postman.com/company/careers/,internship,Sample valid HR row format
