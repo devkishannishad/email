@@ -102,9 +102,9 @@ def build_email(lead: Mapping[str, Any]) -> tuple[str, str, str]:
 {intro}
 
 A quick snapshot of what I've shipped end-to-end (0→1):
+• DEVENGERS (devengers.org): Built solo — 8.1K active users, 47K views & 137K events in its first 15 days; scaled community to 11.2K+ LinkedIn followers (1.4M+ yearly impressions) and 40K+ hackathon participants.
 • WebHurry (webhurry.com): Built solo — 53 on-device PDF, AI, Office & Exam tools running 100% in-browser; ranked #38 on Product Hunt Launch Day.
 • Prompt-Shield (github.com/code-with-kishan/Prompt_shield): 3-layer LLM prompt-injection firewall (RAG / ChromaDB / embeddings) achieving 96.0% F1, 0% false positives, and 555 scans/sec (CPU).
-• DEVENGERS (devengers.org): Built solo — 8.1K active users, 47K views & 137K events in its first 15 days; scaled community to 11.2K+ LinkedIn followers (1.4M+ yearly impressions) and 40K+ hackathon participants.
 • Credentials: Harvard CS50x (100%), Global Rank #1 Google Code Vipassana (S14 & S15), Amazon ML Summer School Finalist, Flipkart GRiD Semi-Finalist, 12× hackathon winner/finalist, 1,692 GitHub contributions (281-day streak).
 
 My resume is attached as a PDF. Portfolio: {CANDIDATE['portfolio']}
@@ -130,9 +130,9 @@ If this isn't relevant to you, simply reply "no thanks" and I won't follow up.
   <p>{esc_intro}</p>
   <p>A quick snapshot of what I've shipped end-to-end (0&rarr;1):</p>
   <ul style="padding-left: 18px; margin-top: 6px; margin-bottom: 12px;">
+    <li><strong>DEVENGERS (<a href="https://devengers.org">devengers.org</a>):</strong> Built solo &mdash; <strong>8.1K active users, 47K views &amp; 137K events in 15 days</strong>; scaled community to 11.2K+ LinkedIn followers (1.4M+ yearly impressions) &amp; 40K+ hackathon participants.</li>
     <li><strong>WebHurry (<a href="https://webhurry.com">webhurry.com</a>):</strong> Built solo &mdash; 53 on-device PDF, AI, Office &amp; Exam tools running 100% in-browser; ranked <strong>#38 on Product Hunt Launch Day</strong>.</li>
     <li><strong>Prompt-Shield (<a href="https://github.com/code-with-kishan/Prompt_shield">GitHub</a>):</strong> 3-layer LLM prompt-injection firewall (RAG / ChromaDB / embeddings) achieving <strong>96.0% F1, 0% false positives, and 555 scans/sec (CPU)</strong>.</li>
-    <li><strong>DEVENGERS (<a href="https://devengers.org">devengers.org</a>):</strong> Built solo &mdash; <strong>8.1K active users, 47K views &amp; 137K events in 15 days</strong>; scaled community to 11.2K+ LinkedIn followers (1.4M+ yearly impressions) &amp; 40K+ hackathon participants.</li>
     <li><strong>Credentials:</strong> Harvard CS50x (100%), <strong>Global Rank #1</strong> Google Code Vipassana (S14 &amp; S15), <strong>Amazon ML Summer School Finalist</strong>, <strong>Flipkart GRiD Semi-Finalist</strong>, 12&times; hackathon winner/finalist, 1,692 GitHub contributions (281-day streak).</li>
   </ul>
   <p>My resume is attached as a PDF. Portfolio: <a href="{CANDIDATE['portfolio']}">{CANDIDATE['portfolio']}</a><br>
