@@ -31,6 +31,10 @@ RESUME_PDF_PATH = BASE_DIR / "Kishan_Nishad_Resume_2027.pdf"
 BREVO_API_URL = "https://api.brevo.com/v3/smtp/email"
 BREVO_API_KEY = os.getenv("BREVO_API_KEY", "").strip()
 
+# Email provider: "gmail" (recommended for <=50/day — best inbox rate) or "brevo" (up to 300/day free)
+EMAIL_PROVIDER = os.getenv("EMAIL_PROVIDER", "gmail").strip().lower()
+GMAIL_APP_PASSWORD = os.getenv("GMAIL_APP_PASSWORD", "").strip()
+
 SENDER_EMAIL = os.getenv("SENDER_EMAIL", "devkishannishad04@gmail.com").strip()
 SENDER_NAME = os.getenv("SENDER_NAME", "Kishan Nishad").strip()
 REPLY_TO_EMAIL = os.getenv("REPLY_TO_EMAIL", "devkishannishad04@gmail.com").strip()

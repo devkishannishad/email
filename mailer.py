@@ -1,18 +1,26 @@
-"""Brevo (formerly Sendinblue) Transactional Email sender with PDF resume attachment.
-Free tier: 300 emails/day. Replies automatically route to REPLY_TO_EMAIL (devkishannishad04@gmail.com).
+"""Email sender supporting:
+  1. Gmail SMTP (smtp.gmail.com:465 with App Password) — RECOMMENDED for <=50/day:
+     sends directly from Google's servers so emails land in Primary Inbox like a real human.
+  2. Brevo Transactional Email API — optional backup (300/day free).
+
+Every email automatically attaches Kishan_Nishad_Resume_2027.pdf and routes replies to REPLY_TO_EMAIL.
 """
 from __future__ import annotations
 
 import base64
 import json
+import smtplib
 import ssl
 import urllib.error
 import urllib.request
+from email.message import EmailMessage
 from pathlib import Path
 
 from config import (
     BREVO_API_KEY,
     BREVO_API_URL,
+    EMAIL_PROVIDER,
+    GMAIL_APP_PASSWORD,
     REPLY_TO_EMAIL,
     RESUME_PDF_PATH,
     SENDER_EMAIL,
@@ -24,10 +32,49 @@ def _load_resume_attachment(resume_path: Path = RESUME_PDF_PATH) -> dict[str, st
     if not resume_path.exists():
         raise FileNotFoundError(f"Resume PDF not found: {resume_path}")
     encoded = base64.b64encode(resume_path.read_bytes()).decode("ascii")
-    return {
-        "name": resume_path.name,
-        "content": encoded,
-    }
+    return {"name": resume_path.name, "content": encoded}
+
+
+def send_via_gmail_smtp(
+    to_email: str,
+    to_name: str,
+    subject: str,
+    plain_text: str,
+    html_body: str,
+    resume_path: Path = RESUME_PDF_PATH,
+) -> tuple[bool, str, str]:
+    """Send a single email with PDF resume attached via Gmail SMTP SSL."""
+    if not GMAIL_APP_PASSWORD or GMAIL_APP_PASSWORD == "your_16_char_app_password_here":
+        return False, "GMAIL_APP_PASSWORD is not configured in .env", ""
+
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"] = f"{SENDER_NAME} <{SENDER_EMAIL}>"
+    msg["To"] = f"{to_name} <{to_email}>" if to_name else to_email
+    msg["Reply-To"] = f"{SENDER_NAME} <{REPLY_TO_EMAIL}>"
+    msg.set_content(plain_text)
+    msg.add_alternative(html_body, subtype="html")
+
+    pdf_bytes = resume_path.read_bytes()
+    msg.add_attachment(
+        pdf_bytes,
+        maintype="application",
+        subtype="pdf",
+        filename=resume_path.name,
+    )
+
+    clean_password = GMAIL_APP_PASSWORD.replace(" ", "")
+    ctx = ssl.create_default_context()
+    try:
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ctx, timeout=20) as smtp:
+            smtp.login(SENDER_EMAIL, clean_password)
+            smtp.send_message(msg)
+        msg_id = str(msg.get("Message-ID", "gmail-smtp"))
+        return True, f"Gmail SMTP sent -> {to_email}", msg_id
+    except smtplib.SMTPAuthenticationError:
+        return False, "Gmail auth failed — check 2-Step Verification & 16-char App Password", ""
+    except Exception as exc:
+        return False, f"Gmail SMTP error: {exc}", ""
 
 
 def send_via_brevo(
@@ -39,19 +86,22 @@ def send_via_brevo(
     dry_run: bool = True,
     resume_path: Path = RESUME_PDF_PATH,
 ) -> tuple[bool, str, str]:
-    """Send a single email with attached PDF resume via Brevo API.
-    Returns (success, response_summary, message_id).
-    """
+    """Unified sender (dispatches to Gmail SMTP or Brevo API based on EMAIL_PROVIDER)."""
     if not resume_path.exists():
         return False, f"missing-resume:{resume_path}", ""
+
+    provider = EMAIL_PROVIDER if EMAIL_PROVIDER in ("gmail", "brevo") else "gmail"
 
     if dry_run:
         size_kb = resume_path.stat().st_size / 1024
         return (
             True,
-            f"DRY-RUN OK | to={to_email} | reply-to={REPLY_TO_EMAIL} | attach={resume_path.name} ({size_kb:.1f} KB) | subj={subject[:60]}",
+            f"DRY-RUN OK [{provider.upper()}] | to={to_email} | reply-to={REPLY_TO_EMAIL} | attach={resume_path.name} ({size_kb:.1f} KB) | subj={subject[:58]}",
             "dry-run",
         )
+
+    if provider == "gmail":
+        return send_via_gmail_smtp(to_email, to_name, subject, plain_text, html_body, resume_path)
 
     if not BREVO_API_KEY or BREVO_API_KEY == "your_brevo_api_key_here":
         return False, "BREVO_API_KEY is not configured in .env", ""
