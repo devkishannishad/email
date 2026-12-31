@@ -1,0 +1,6 @@
+# Ignore temporary preview exports & Google Docs API scratch JSONs
+gdoc_*.pdf
+gdoc_*.png
+gdocs_*.json
+*.pdf.png
+.DS_Store

@@ -1,0 +1,175 @@
+%-------------------------
+% Resume in LaTeX (Jake's Resume Style - ATS Optimized)
+% Author: Kishan Nishad
+% Compile with pdflatex on Overleaf
+%------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.55in}
+\addtolength{\evensidemargin}{-0.55in}
+\addtolength{\textwidth}{1.1in}
+\addtolength{\topmargin}{-0.6in}
+\addtolength{\textheight}{1.15in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\pdfgentounicode=1
+
+\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.99\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.99\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Kishan Nishad} \\ \vspace{2pt}
+    \small Ghaziabad, UP, India $|$
+    \href{mailto:devkishannishad04@gmail.com}{devkishannishad04@gmail.com} $|$
+    +91-88105-91392 $|$
+    \href{https://kishannishad.vercel.app}{kishannishad.vercel.app} $|$
+    \href{https://www.linkedin.com/in/kishannishad}{linkedin.com/in/kishannishad} \\ \vspace{1pt}
+    \href{https://github.com/code-with-kishan}{github.com/code-with-kishan} $|$
+    \href{https://leetcode.com/u/officialkishannishad}{LeetCode} $|$
+    \href{https://codeforces.com/profile/kishannishad}{Codeforces} $|$
+    \href{https://www.codechef.com/users/kishannishad/}{CodeChef} $|$
+    \href{https://www.geeksforgeeks.org/profile/kishannishad}{GeeksforGeeks} $|$
+    \href{https://x.com/devkishannishad}{X}
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {GL Bajaj Group of Institutions}{Ghaziabad, India}
+      {B.Tech in Computer Science and Engineering (YGPA: 8.4/10) --- Coursework: DSA, OOP, OS, DBMS, Computer Networks}{Aug 2025 -- May 2029}
+    \resumeSubheading
+      {Harvard University (via edX)}{Online}
+      {CS50x: Introduction to Computer Science --- Final Score: 100\%}{Jan 2026 -- May 2026}
+    \resumeSubheading
+      {Rose Bell Sr. Secondary School}{Ghaziabad, India}
+      {Senior Secondary (Class XII) --- 85\%}{2024}
+  \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.0in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Python, TypeScript, JavaScript, C/C++, SQL, HTML/CSS} \\
+     \textbf{Frameworks \& Web}{: React, Next.js, Node.js, Express.js, Tailwind CSS, REST APIs, Socket.io, Prisma ORM, FastAPI} \\
+     \textbf{AI / ML \& Data}{: RAG, LLM Agents, XGBoost, LightGBM, ChromaDB, Vector Embeddings, SHAP, SMOTE-Tomek, Mistral-7B, OCR} \\
+     \textbf{Databases \& Cloud}{: PostgreSQL, MongoDB, MySQL, Turso (libSQL), SQLite, AWS, Docker, Git, GitHub Actions (CI/CD), Vercel}
+    }}
+ \end{itemize}
+
+%-----------EXPERIENCE-----------
+\section{Experience \& Leadership}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {WebHurry --- Founder \& Lead Engineer (\href{https://webhurry.com}{webhurry.com})}{Sep 2026 -- Present}
+      {Privacy-First Client-Side Utility Platform}{Remote, India}
+      \resumeItemListStart
+        \resumeItem{Architected and launched solo (0$\rightarrow$1) a zero-upload web suite with \textbf{53 on-device PDF, AI, Office \& Exam tools} (local OCR, AI background remover with face lock, format converters) executing 100\% in-browser with zero server storage costs.}
+        \resumeItem{Ranked \textbf{\#38 on Product Hunt Launch Day} (45 launch points, 47 forum upvotes, 427 followers) through organic developer community distribution across LinkedIn and X.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {DEVENGERS Tech Community --- Founder \& CEO (\href{https://devengers.org}{devengers.org})}{Apr 2026 -- Present}
+      {National Student Developer \& Hackathon Ecosystem}{Ghaziabad, India}
+      \resumeItemListStart
+        \resumeItem{Built and scaled a developer community to \textbf{11,200+ LinkedIn followers (1.4M+ yearly impressions)} and \textbf{2M+ Unstop event impressions} across 15+ hackathons, AI workshops, and open-source sprints; partnered with \textbf{Google for Developers, MLH, and Red Bull}.}
+        \resumeItem{Built \textbf{devengers.org} solo end-to-end (custom Python backend, Turso/libSQL, automated crawlers): \textbf{8.1K active users, 47K views \& 137K events in 15 days} (GA4); drove \textbf{40K--47K hackathon participants} \& \textbf{16K+ quiz registrations} (Unstop \#1 monthly).}
+        \resumeItem{Mentored thousands of student builders and served as an invited \textbf{judge for 11+ hackathons} nationwide.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Google Campus Program \& GirlScript Foundation (GSx)}{Mar 2026 -- Present}
+      {Google Student Ambassador (GLB) $\cdot$ GSx Mathura Chapter Lead $\cdot$ GFG Campus Mantri $\cdot$ E-Cell IIT Bombay Ambassador}{India}
+      \resumeItemListStart
+        \resumeItem{Delivered \textbf{12+ Google Gemini workshops} and live technical demos to \textbf{360+ students}, driving \textbf{300+ enrollments} in Google AI learning tracks while leading city-wide open-source and coding initiatives under GirlScript Foundation and GeeksforGeeks.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {IBM SkillsBuild (AICTE $\times$ Edunet Foundation) --- AI / ML Intern}{Jan 2026 -- Feb 2026}
+      {6-Week AI \& Machine Learning Internship (Implemented by Edunet Foundation)}{Remote}
+      \resumeItemListStart
+        \resumeItem{Completed a 6-week AI \& ML internship (15 Jan -- 26 Feb 2026) in collaboration with \textbf{AICTE} covering end-to-end data pipelines and evaluation across \textbf{4 datasets}; built and benchmarked \textbf{3 ML models} and earned IBM AI Fundamentals certification.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Technical Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{Prompt-Shield} $|$ \textit{Python, FastAPI, ChromaDB, Embeddings, Smith--Waterman} $|$ \href{https://github.com/code-with-kishan/Prompt_shield}{GitHub} $\cdot$ \href{https://kishannishad-prompt-shield.hf.space/docs}{Live API}}{Microsoft Build AI Hackathon}
+          \resumeItemListStart
+            \resumeItem{Engineered AgentGuard, a 3-layer AI security firewall with \textbf{29 input detectors, 6 output scanners}, and a self-learning attack vault to block prompt injection, jailbreaks, multilingual attacks, toxicity, PII, and leakage.}
+            \resumeItem{Achieved \textbf{96.0\% F1 score, 0\% false positives, and 555 scans/sec (CPU)} on a 54-attack benchmark, outperforming 5 open-source guardrails.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{FraudGenome} $|$ \textit{Python, XGBoost, LightGBM, SHAP, SMOTE-Tomek, Mistral-7B} $|$ \href{https://github.com/code-with-kishan/FRAUDGENOME}{GitHub}}{Bank of India $\times$ IIT Hyderabad}
+          \resumeItemListStart
+            \resumeItem{Built an 8-layer fraud-intelligence pipeline for a \textbf{111:1 imbalanced dataset} using SHAP compression (\textbf{3,923 $\rightarrow$ 80 features}), SMOTE-Tomek resampling, and an XGBoost + LightGBM ensemble with cohort-anomaly detection.}
+            \resumeItem{Integrated on-premise \textbf{Mistral-7B} to generate RBI/DPDP-compliant investigator narratives for PSB CyberShield Hackathon.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{LunarTrace} $|$ \textit{Python, Bayesian Inference, IEM Radar-Scattering, Path Planning} $|$ \href{https://github.com/code-with-kishan/LunaTrace}{GitHub}}{ISRO Hackathon Submission}
+          \resumeItemListStart
+            \resumeItem{Developed a forward radar-scattering model and Bayesian ice-probability framework over dual-frequency DFSAR depth data, paired with a rover-traverse planner optimizing energy, thermal, comms, and slip risk.}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------ACHIEVEMENTS-----------
+\section{Honors, Hackathons \& Competitive Programming}
+ \begin{itemize}[leftmargin=0.15in]
+    \resumeItem{\textbf{Google Code Vipassana \& Flagship Challenges:} \textbf{Global Rank \#1} (Seasons 14 \& 15, \textit{Lab Champions}); \textbf{Amazon ML Summer School Finalist}; \textbf{Flipkart GRiD Semi-Finalist}; \textbf{\#94 / 2,000+} in Surat City Police $\times$ NIT Surat Coding Contest.}
+    \resumeItem{\textbf{Hackathons (12$\times$ Winner / Finalist, 20+ Competed):} \textbf{HackSynergy Runner-Up} (Team 0xDEADCODE, Rs. 15,000 prize, IPEC 2026), \textbf{eRakshak Cybersecurity Hackathon Winner}, \textbf{Prompt Wars Winner (2$\times$)}, \textbf{HackHazards Top 100}, \textbf{ISRO Bharatiya Antariksh}, \textbf{Economic Times AI}, \textbf{HiTech} \& \textbf{MUG HackX Finalist}, \textbf{SIH Nominated}; active HackIndia builder.}
+    \resumeItem{\textbf{GitHub \& Open Source:} \textbf{1,692 total contributions}, \textbf{1.5k+ commits}, \textbf{281-day active streak}, 59 repositories contributed to; \textbf{GSSoC'26} Ambassador \& Contributor; former \textbf{IEEE Member}.}
+    \resumeItem{\textbf{DSA \& Problem Solving:} LeetCode (\textbf{Rating: 1743, Top 5\%}), \textbf{GFG $\times$ NPCI DSA Contest Winner}, completed \textbf{474/474 Striver DSA Sheet} problems; active across Codeforces and CodeChef.}
+ \end{itemize}
+
+\end{document}
