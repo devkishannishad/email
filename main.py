@@ -143,6 +143,50 @@ def cmd_export(args: argparse.Namespace) -> None:
     print(f"Exported {count} lead(s) to {out_path}")
 
 
+def cmd_test_templates(args: argparse.Namespace) -> None:
+    """Send all email templates once to a test inbox (never touches the real lead queue)."""
+    to_email = args.to.strip()
+    dry_run = False if args.live else True
+    samples = [
+        ("Recruiter / HR", {
+            "name": "Talent Team", "company": "Razorpay", "role_title": "Talent Acquisition",
+            "job_title": "SDE / Full-Stack / AI Intern", "job_url": "https://razorpay.com/tech/", "category": "internship",
+        }),
+        ("Startup Founder / CTO", {
+            "name": "Alex", "company": "Vercel", "role_title": "Founder & CTO",
+            "job_title": "Remote Engineering Intern", "job_url": "https://vercel.com/careers", "category": "remote-job",
+        }),
+        ("Employee Referral", {
+            "name": "Priya Sharma", "company": "Google", "role_title": "Software Engineer (Referral)",
+            "job_title": "Software Engineering Intern", "job_url": "https://www.google.com/about/careers/applications/", "category": "referral",
+        }),
+        ("Professor / Research Lab", {
+            "name": "Prof. Sunita Sarawagi", "company": "IIT Bombay", "role_title": "Professor, CSE (ML/NLP/DB)",
+            "job_title": "Research Internship", "job_url": "https://www.cse.iitb.ac.in/~sunita/", "category": "research",
+        }),
+        ("Incubator / Startup Hub", {
+            "name": "T-Hub Team", "company": "T-Hub Hyderabad", "role_title": "Incubator Team",
+            "job_title": "Portfolio Startup Intern", "job_url": "https://www.t-hub.co/contact-us", "category": "incubator",
+        }),
+    ]
+    mode = "LIVE" if not dry_run else "DRY-RUN"
+    print(f"Sending all {len(samples)} templates to {to_email} ({mode})...")
+    for i, (label, lead) in enumerate(samples, start=1):
+        subject, plain_text, html_body = build_email(lead)
+        tagged_subject = f"[TEST: {label}] {subject}"
+        ok, summary, _ = send_via_brevo(
+            to_email=to_email,
+            to_name="Kishan (Test)",
+            subject=tagged_subject,
+            plain_text=plain_text,
+            html_body=html_body,
+            dry_run=dry_run,
+        )
+        print(f"  [{i}/{len(samples)}] {'OK' if ok else 'FAIL'} ({label}) -> {summary}")
+        if not dry_run and i < len(samples):
+            time.sleep(2)
+
+
 def cmd_run_daily(args: argparse.Namespace) -> None:
     cmd_discover(args)
     cmd_verify(args)
@@ -178,6 +222,11 @@ def main() -> None:
     p_export = sub.add_parser("export", help="Export all leads to CSV")
     p_export.add_argument("output", nargs="?", default=None, help="Output CSV path")
     p_export.set_defaults(func=cmd_export)
+
+    p_test = sub.add_parser("test-templates", help="Send all 5 templates to a test inbox")
+    p_test.add_argument("--to", default="knishad0004@gmail.com", help="Test recipient email")
+    p_test.add_argument("--live", action="store_true", help="Actually send via Brevo (otherwise dry-run)")
+    p_test.set_defaults(func=cmd_test_templates)
 
     p_daily = sub.add_parser("run-daily", help="Run discover -> verify -> send -> status")
     p_daily.add_argument("--dry-run", action="store_true", help="Preview without actually sending")
